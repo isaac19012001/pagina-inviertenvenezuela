@@ -1,0 +1,294 @@
+:root {
+    --vinotinto: #600000;
+    --dorado: #c5a059;
+    --negro: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Configuraciones */
+.hero-section, .search-box, .card-premium {
+    backface-visibility: hidden;
+    perspective: 1000;
+    transform: translate3d(0,0,0); /* Activa el modo 'turbo' de la GPU */
+}
+
+.card-premium {
+    will-change: transform, box-shadow;
+}
+
+.full-screen-section {
+    min-height: 100vh; /* Ocupa el 100% del alto de la pantalla */
+    display: flex;
+    align-items: center; /* Centra el contenido verticalmente */
+    justify-content: center;
+    padding: 60px 0; /* Espacio de seguridad para que no pegue a los bordes */
+}
+
+/* Ajuste para que la imagen no se desborde si la pantalla es bajita */
+.img-valoracion {
+    max-height: 70vh; 
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Navbar */
+.navbar {
+    top: 0;
+    width: 100%;
+    z-index: 1050;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 4px solid var(--dorado);
+    border-bottom: 3px solid var(--vinotinto);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.navbar-brand{
+    font-size: 1.4rem;
+}
+
+.navbar .nav-item{
+    margin: 0 10px;
+}
+
+/* Tamaño y comportamiento del logo */
+.logo {
+    height: 80px; /* Altura ideal para desktop */
+    width: auto;
+    transition: transform 0.3s ease; /* Suavidad al pasar el mouse */
+}
+
+/* Efecto premium al pasar el cursor */
+.navbar-brand:hover .logo {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .nav-logo {
+        height: 60px !important; /* Un poco más compacto en celular */
+    }
+    .navbar {
+        height: auto !important;
+    }
+}
+
+/* Ajuste de los links para fondo oscuro */
+.navbar .nav-link {
+    color: var(--vinotinto) !important;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 2px; /* Separa un poco las letras para más lujo */
+    font-weight: 300;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+      transform: scale(1.05);
+}
+
+/* Botones */
+.btn-gold {
+    background-color: var(--vinotinto);
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.btn-outline-light {
+    border-color:  var(--vinotinto);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--vinotinto) !important;
+    border-color: var(--vinotinto) !important;
+    color: white !important;
+    transform: translateY(-3px); 
+    box-shadow: 0 5px 15px  var(--vinotinto); 
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero-section {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.5)), 
+                      url('../assets/img/fondo-header.jpg'); 
+    
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; 
+}
+
+.hero-title {
+    font-weight: 800;
+    font-size: 3.5rem;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.search-box {
+    border-radius: 12px ;
+    padding: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 850px;
+    height: 80px;
+    background: white;
+}
+
+
+.search-box .form-control {
+    border: 1px solid #acacac !important;
+}
+
+
+@media (max-width: 768px) {
+    .search-box {
+        max-width: 90% !important; /* En celular ocupa casi todo el ancho */
+    }
+    .display-1 {
+        font-size: 3rem; /* El título se achica para que no se corte */
+    }
+}
+
+/*cards*/
+.card-premium {
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    text-decoration: none !important;
+    border: 1px solid #e0e0e0 !important; /* Un borde gris muy sutil */
+    background-color: #ffffff !important; /* Blanco sólido siempre */
+}
+
+.card-premium:hover {
+    transform: scale(1.05); /* Se agranda un poco más para que se note el efecto */
+    border-color: #600000 !important; /* El borde se vuelve vinotinto */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+    z-index: 10; /* Para que al agrandarse quede por encima de las otras */
+}
+
+.card-premium:hover h6 {
+    color: #600000 !important;
+}
+
+
+/*Footer*/
+/* Colores reales de Redes Sociales */
+.btn-facebook {
+    color: #1877F2 !important; /* Azul Facebook */
+}
+
+.btn-instagram {
+    /* Instagram usa un degradado, pero en iconos pequeños se usa este tono: */
+    color: #E4405F !important; 
+}
+
+.btn-whatsapp {
+    color: #25D366 !important; /* Verde WhatsApp */
+}
+
+/* Efecto opcional: Que brillen un poco al pasar el mouse */
+.transition-hover, .transition-hover:hover {
+    text-decoration: none !important;
+    outline: none !important;
+}
+
+.hover-gold:hover {
+    color: #600000 !important;
+    transition: 0.3s ease;
+
+}
+.transition-hover:hover {
+    transform: translateY(-3px);
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+
+/*Nosotros*/
+/* Efecto de crecimiento y brillo al pasar el mouse */
+.card-filosofia:hover {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Movimiento suave */
+    transform: scale(1.05); /* Crece un 5% */
+    box-shadow: 0 20px 40px rgba(96, 0, 0, 0.15) !important; 
+    border: 1px solid rgba(197, 160, 89, 0.5) !important; 
+    background: rgba(255, 255, 255, 1) !important; 
+ }
+
+ /*Propiedades*/
+ /* Efecto Elevación en las Tarjetas */
+.card-propiedad {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+}
+
+.card-propiedad:hover {
+    transform: translateY(-10px); /* Se eleva un poquito */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* Botón de Detalles con Hover */
+.card-propiedad .btn:hover {
+    background-color: #600000;
+    color: white !important;
+    transition: 0.3s;
+}
+
+/* Ajuste para que las imágenes no se vean estiradas */
+.card-img-top {
+    border-bottom: 2px solid var(--dorado); /* Opcional: una línea dorada bajo la foto */
+}
+
+/* Ajuste de Galería Profesional */
+#imagenesCarrusel {
+    background-color: #1a1a1a; /* Fondo oscuro tipo galería de lujo */
+    height: 450px; /* Altura fija para que el modal no salte */
+    display: flex;
+    align-items: center;
+}
+
+/*  Ajustar el tamaño de las fotos en el modal */
+#imagenesCarrusel img {
+    max-height: 450px; /* No puede ser más alta que el contenedor */
+    width: auto !important; /* Que el ancho se ajuste proporcionalmente */
+    margin: 0 auto; /* Centra la imagen horizontalmente */
+    object-fit: contain; /* CLAVE: Muestra la foto COMPLETA sin hacer zoom */
+} 
+
+.carousel-control-prev, .carousel-control-next {
+    width: 10%; /* Área de clic más cómoda */
+}
+
+/*  Hacer que las flechas se vean (Fondo oscuro circular) */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(96, 0, 0, 0.7); /* El vinotinto de tu marca con transparencia */
+    border-radius: 50%; /* Las hace circulares */
+    padding: 20px;
+    background-size: 50%; /* Ajusta el tamaño de la flecha blanca dentro del círculo */
+}
+
+/*  Ajuste de la descripción para que no se pegue a los bordes */
+#descModal {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333;
+    margin-top: 15px;
+    padding: 0 10px;
+}
